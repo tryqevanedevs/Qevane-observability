@@ -1,0 +1,17 @@
+groups:
+  - name: qevane
+    rules:
+      - alert: QevaneAPIScrapeUnavailable
+        expr: up{job="qevane-api"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Qevane API metrics unavailable
+      - alert: QevaneAPIUpstreamFailures
+        expr: rate(qevane_http_failures_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Sustained upstream failures
